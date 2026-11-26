@@ -5,7 +5,7 @@
   <br />
 
   <p>
-    <strong>Interactive React 19 + TypeScript component studio with 228 clean-room animated primitives across 22 categories and 5 rendering engines.</strong>
+    <strong>Interactive React 19 + TypeScript component studio with 252 clean-room animated primitives across 22 categories and 5 rendering engines.</strong>
   </p>
 
   <p>
@@ -13,7 +13,7 @@
     <img src="https://img.shields.io/badge/TypeScript-5.7-161922?style=flat-square&logo=typescript&logoColor=3B82F6&labelColor=0F1117" alt="TypeScript 5.7" />
     <img src="https://img.shields.io/badge/Vite-6.2-161922?style=flat-square&logo=vite&logoColor=60A5FA&labelColor=0F1117" alt="Vite 6" />
     <img src="https://img.shields.io/badge/Tailwind_CSS-v4-161922?style=flat-square&logo=tailwindcss&logoColor=38BDF8&labelColor=0F1117" alt="Tailwind CSS v4" />
-    <img src="https://img.shields.io/badge/Components-228-3B82F6?style=flat-square&labelColor=0F1117" alt="228 Components" />
+    <img src="https://img.shields.io/badge/Components-252-3B82F6?style=flat-square&labelColor=0F1117" alt="252 Components" />
     <img src="https://img.shields.io/badge/Categories-22-161922?style=flat-square&labelColor=0F1117" alt="22 Categories" />
     <img src="https://img.shields.io/badge/License-MIT-161922?style=flat-square&labelColor=0F1117" alt="MIT License" />
   </p>
@@ -23,7 +23,7 @@
     &nbsp;&middot;&nbsp;
     <a href="#studio-features">Studio Features</a>
     &nbsp;&middot;&nbsp;
-    <a href="#component-catalog">Component Catalog (228)</a>
+    <a href="#component-catalog">Component Catalog (252)</a>
     &nbsp;&middot;&nbsp;
     <a href="#quick-start">Quick Start</a>
     &nbsp;&middot;&nbsp;
@@ -79,7 +79,7 @@
 ## Studio Features
 
 - **2-Pane Catalog Explorer:** Dedicated desktop category rail grouped into **Core & Visual**, **App & Systems**, and **Interactive Labs**, paired with a slim single-row sticky toolbar, editorial Spotlight picks, `Surprise Me` launcher, and `3-col` / `4-col` card density switch.
-- **Quick-Jump Command Palette (`Ctrl+K` / `Cmd+K`):** Instant fuzzy scoring across all `228` component names, categories, tags, and render engines alongside studio actions (`Open Catalog Gallery`, `Surprise Me`, `Focus Mode`).
+- **Quick-Jump Command Palette (`Ctrl+K` / `Cmd+K`):** Instant fuzzy scoring across all `252` component names, categories, tags, and render engines alongside studio actions (`Open Catalog Gallery`, `Surprise Me`, `Focus Mode`).
 - **Live Workspace Stage:** Switch seamlessly between **Preview**, **Source** (zero-dependency TSX syntax highlighting + `.tsx` download + live usage snippet), and **Props** documentation tabs.
 - **Viewport & Canvas Surfaces:** Test any component across `Stage`, `Landing` hero frame, `Card`, and `Mobile` (`390px`) containers over `Dots`, `Grid` blueprint, `Dark`, or `Check` stage backgrounds, or press `F` for distraction-free **Focus Mode**.
 - **Interactive Prop Inspector:** Real-time range sliders with cobalt progress fill (`--range-pct`), color pickers, switches, selects, curated presets per component, modified indicator dots, and `Reset (N)` change tracking.
@@ -89,7 +89,7 @@
 
 ## Component Catalog
 
-All **228 components** across **22 categories** include at least **3 curated presets**, live inspector controls, TypeScript prop documentation, and raw TSX source code (`?raw`).
+All **252 components** across **22 categories** include at least **3 curated presets**, live inspector controls, TypeScript prop documentation, and raw TSX source code (`?raw`).
 
 | Domain Group | Category ID | Label | Count | Highlight Primitives |
 | --- | --- | --- | ---: | --- |
@@ -99,7 +99,7 @@ All **228 components** across **22 categories** include at least **3 curated pre
 | **Core & Visual** | `interface` | Interface | 21 | `TerminalReplay`, `CodeMorph`, `CreditCard3D`, `PipelineFlow` |
 | **Core & Visual** | `tactile` | 3D & Tactile | 16 | `BlackHole`, `LiquidOrb`, `TactileKeycaps`, `ReceiptPrinter` |
 | **Core & Visual** | `cursors` | Cursors | 11 | `KineticCursor`, `PixelMagnetCursor`, `DraftingCursor`, `DitherCursor` |
-| **App & Systems** | `ai` | AI & Agent UI | 8 | `AgentReasoningTrace`, `PromptComposer`, `VoiceWaveformOrb`, `ToolCallTimeline` |
+| **App & Systems** | `ai` | AI & Agent UI | 32 | `AgentSwarmBoard`, `LlmArenaBattle`, `RagRetrievalInspector`, `ModelRouterFlow` |
 | **App & Systems** | `controls` | Controls & Forms | 8 | `CommandPalette`, `RadialMenu`, `SpringTabs`, `DateRangeStrip` |
 | **App & Systems** | `blocks` | Marketing & Sections | 8 | `BentoFeatureGrid`, `PricingMatrix`, `ChangelogTimeline`, `ComparisonTable` |
 | **App & Systems** | `dataviz` | Data & Navigation | 8 | `HeatmapCalendar`, `RadialGaugeCluster`, `KanbanMiniBoard`, `SparklineTable` |
@@ -115,7 +115,7 @@ All **228 components** across **22 categories** include at least **3 curated pre
 | **Interactive Labs** | `creative` | Creative & Design Tools | 8 | `CubicBezierEditor`, `MeshGradientStudio`, `PixelSpriteEditor`, `ColorHarmonyWheel` |
 | **Interactive Labs** | `nodes` | Nodes & Visual Flows | 8 | `NodeGraphEditor`, `StateMachineCanvas`, `GitBranchVisualizer`, `DataFlowSankey` |
 | **Interactive Labs** | `telemetry` | Sci-Fi HUD & Telemetry | 8 | `OrbitalGlobeTracker`, `RadarSweepScope`, `FlightAttitudeHud`, `SystemTopologyMap` |
-| **Total** | **22 Categories** | **All Primitives** | **228** | **Zero external runtime media or API calls** |
+| **Total** | **22 Categories** | **All Primitives** | **252** | **Zero external runtime media or API calls** |
 
 <details>
 <summary><strong>Browse Core & Visual Components (100 Components)</strong></summary>
@@ -130,9 +130,9 @@ All **228 components** across **22 categories** include at least **3 curated pre
 </details>
 
 <details>
-<summary><strong>Browse App & Systems Components (64 Components)</strong></summary>
+<summary><strong>Browse App & Systems Components (88 Components)</strong></summary>
 
-- **AI & Agent UI (8):** `AgentReasoningTrace`, `CitationSpotlight`, `ContextWindowMeter`, `ModelCompareMatrix`, `PromptComposer`, `StreamingMarkdown`, `ToolCallTimeline`, `VoiceWaveformOrb`
+- **AI & Agent UI (32):** `AgentDiffPatchCard`, `AgentLoopMonitor`, `AgentMemoryGraph`, `AgentPlanChecklist`, `AgentReasoningTrace`, `AgentSwarmBoard`, `AiSuggestionChips`, `ArtifactSplitPreview`, `ChatBranchNavigator`, `CitationSpotlight`, `ContextWindowMeter`, `EmbeddingClusterMap`, `EvalBenchmarkMatrix`, `FineTuneLossCurve`, `GuardrailShieldPanel`, `LlmArenaBattle`, `McpServerInspector`, `ModelCompareMatrix`, `ModelRouterFlow`, `MultimodalAttachmentBar`, `PromptComposer`, `PromptTemplateLibrary`, `RagRetrievalInspector`, `StreamingMarkdown`, `StructuredOutputSchema`, `TerminalAgentStream`, `TokenCostEstimator`, `TokenSpeedTelemetry`, `ToolApprovalCard`, `ToolCallTimeline`, `VoiceConversationDock`, `VoiceWaveformOrb`
 - **Controls & Forms (8):** `CommandPalette`, `DateRangeStrip`, `MagneticButton`, `OtpCodeInput`, `RadialMenu`, `SegmentedSlider`, `SpringTabs`, `TagTokenInput`
 - **Marketing & Sections (8):** `BentoFeatureGrid`, `ChangelogTimeline`, `ComparisonTable`, `FaqAccordion`, `HeroSplitShowcase`, `MetricTickerBand`, `PricingMatrix`, `TestimonialWall`
 - **Data & Navigation (8):** `FileTreeExplorer`, `HeatmapCalendar`, `KanbanMiniBoard`, `RadialGaugeCluster`, `SparklineTable`, `SplitResizablePane`, `StepperFlow`, `ToastStack`
@@ -224,12 +224,13 @@ export function ShowcaseSection() {
 
 ```mermaid
 flowchart LR
-  Studio["Studio Shell (TopBar, GalleryOverview, Sidebar, StageWorkspace, InspectorPanel)"] --> Catalog["src/registry/catalog.tsx (22 Categories / 228 Entries)"]
-  Catalog -->|"?raw source strings"| WaveCats["catalogWave2 .. catalogWave7*"]
+  Studio["Studio Shell (TopBar, GalleryOverview, Sidebar, StageWorkspace, InspectorPanel)"] --> Catalog["src/registry/catalog.tsx (22 Categories / 252 Entries)"]
+  Catalog -->|"?raw source strings"| WaveCats["catalogWave2 .. catalogWave8*"]
   Studio --> Barrel["src/components/kit/index.ts"]
   Barrel --> WebGLUtil["kit-webgl (shaderUtils.ts)"]
   Barrel --> CoreKit["kit-components (text, backgrounds, images, interface, tactile, cursors)"]
-  Barrel --> AppKit["kit-app-ui & kit-wave6 (AI, Controls, Blocks, DataViz, DevTools, Commerce, Audio, Spatial, Collab, Layouts)"]
+  Barrel --> AiKit["kit-ai (32 AI & Agent UI primitives)"]
+  Barrel --> AppKit["kit-app-ui & kit-wave6 (Controls, Blocks, DataViz, DevTools, Commerce, Audio, Spatial, Collab, Layouts)"]
   Barrel --> LabKit["kit-wave7a & kit-wave7b (Optics, Mechanical, Arcade, Creative, Nodes, Telemetry)"]
   WebGLUtil --> LabKit
   WebGLUtil --> CoreKit
@@ -244,7 +245,7 @@ kinetika-ui/
 │   └── screenshots/               # Verified Gallery & Studio screenshots
 ├── src/
 │   ├── components/
-│   │   ├── kit/                   # 228 components grouped across 22 folders + webgl/shaderUtils.ts
+│   │   ├── kit/                   # 252 components grouped across 22 folders + webgl/shaderUtils.ts
 │   │   └── studio/                # GalleryOverview, Sidebar, StageWorkspace, InspectorPanel, TopBar, CommandQuickJump
 │   ├── registry/                  # catalog.tsx + modular wave catalog definitions
 │   ├── types/studio.ts            # CategoryId, EngineKind, ControlDef, ComponentEntry contracts
@@ -259,7 +260,7 @@ kinetika-ui/
 
 ## Engineering Guarantees
 
-- **Strict TypeScript & React 19 Compliance:** All `273` TypeScript/TSX modules pass `tsc --noEmit` with initialized `useRef` generics and React StrictMode-pure state updaters.
+- **Strict TypeScript & React 19 Compliance:** Every TypeScript/TSX module in `src/` passes `tsc --noEmit` with initialized `useRef` generics and React StrictMode-pure state updaters.
 - **Deterministic Frame Safety:** All `requestAnimationFrame` physics and shader loops clamp `dt` (`<= 0.05s`), guard finite numbers, observe container bounds with `ResizeObserver`, cap device pixel ratio (`Math.min(dpr, 2)`), pause when `document.hidden`, and honor `prefers-reduced-motion`.
 - **Browser-Safe Web Audio:** Audio components (`SpectrumAnalyzer`, `StepSequencer`, `SynthPadXY`, `MiniSynthRhythmTap`, `ElasticStringHarp`) construct `AudioContext` strictly inside user gesture handlers, guard output via `DynamicsCompressorNode`, and close contexts on unmount.
 - **Exact Control Step Alignment:** Every `range` control default and all 3 presets per component align mathematically (`min + k * step`) to prevent browser slider snapping drift.

@@ -705,3 +705,128 @@ export { BiometricPulseMonitor } from './telemetry/BiometricPulseMonitor';
 export type { BiometricPulseMonitorProps, BiometricPresetId } from './telemetry/BiometricPulseMonitor';
 export { SystemTopologyMap } from './telemetry/SystemTopologyMap';
 export type { SystemTopologyMapProps, TopologyNodeId, TopologyNodeStatus } from './telemetry/SystemTopologyMap';
+
+// Wave 8 — AI & Agent UI Expansion (8 -> 32)
+export { AgentSwarmBoard } from './ai/AgentSwarmBoard';
+export type {
+  AgentSwarmBoardProps,
+  SwarmWorkerStatus,
+  SwarmNodeId,
+  SwarmWorkerNode,
+  SwarmEdge,
+} from './ai/AgentSwarmBoard';
+export { ToolApprovalCard } from './ai/ToolApprovalCard';
+export type {
+  ToolApprovalCardProps,
+  ToolRiskTier,
+  ToolKind,
+  ApprovalDecision,
+  ToolApprovalRequest,
+  ApprovalAuditEntry,
+} from './ai/ToolApprovalCard';
+export { AgentPlanChecklist } from './ai/AgentPlanChecklist';
+export type { AgentPlanChecklistProps, PlanStepStatus, AgentPlanStep } from './ai/AgentPlanChecklist';
+export { McpServerInspector } from './ai/McpServerInspector';
+export type {
+  McpServerInspectorProps,
+  McpTransport,
+  McpToolParam,
+  McpToolDef,
+  McpServerDef,
+} from './ai/McpServerInspector';
+export { AgentDiffPatchCard } from './ai/AgentDiffPatchCard';
+export type {
+  AgentDiffPatchCardProps,
+  HunkDecision,
+  DiffLineItem,
+  DiffHunkItem,
+} from './ai/AgentDiffPatchCard';
+export { TerminalAgentStream } from './ai/TerminalAgentStream';
+export type {
+  TerminalAgentStreamProps,
+  TerminalStreamLineKind,
+  TerminalStreamLine,
+  TerminalCommandStep,
+} from './ai/TerminalAgentStream';
+export { ArtifactSplitPreview } from './ai/ArtifactSplitPreview';
+export type {
+  ArtifactSplitPreviewProps,
+  ArtifactViewMode,
+  ArtifactRevisionId,
+  ArtifactRevision,
+} from './ai/ArtifactSplitPreview';
+export { AgentMemoryGraph } from './ai/AgentMemoryGraph';
+export type { AgentMemoryGraphProps, MemoryCategory, MemoryNodeData } from './ai/AgentMemoryGraph';
+
+export { ChatBranchNavigator } from './ai/ChatBranchNavigator';
+export type { ChatBranchNavigatorProps, ChatBranchNode } from './ai/ChatBranchNavigator';
+export { MultimodalAttachmentBar } from './ai/MultimodalAttachmentBar';
+export type {
+  MultimodalAttachmentBarProps,
+  AttachmentModality,
+  MultimodalAttachment,
+} from './ai/MultimodalAttachmentBar';
+export { PromptTemplateLibrary } from './ai/PromptTemplateLibrary';
+export type {
+  PromptTemplateLibraryProps,
+  PromptDomain,
+  PromptTemplateSpec,
+} from './ai/PromptTemplateLibrary';
+export { TokenSpeedTelemetry } from './ai/TokenSpeedTelemetry';
+export type { TokenSpeedTelemetryProps, SpeedTierId } from './ai/TokenSpeedTelemetry';
+export { RagRetrievalInspector } from './ai/RagRetrievalInspector';
+export type {
+  RagRetrievalInspectorProps,
+  RagPassage,
+  RagQueryScenario,
+} from './ai/RagRetrievalInspector';
+export { AiSuggestionChips } from './ai/AiSuggestionChips';
+export type {
+  AiSuggestionChipsProps,
+  SuggestionIntent,
+  SuggestionChipItem,
+} from './ai/AiSuggestionChips';
+export { StructuredOutputSchema } from './ai/StructuredOutputSchema';
+export type {
+  StructuredOutputSchemaProps,
+  SchemaFieldType,
+  SchemaFieldSpec,
+} from './ai/StructuredOutputSchema';
+export { VoiceConversationDock } from './ai/VoiceConversationDock';
+export type { VoiceConversationDockProps, VoiceDockState } from './ai/VoiceConversationDock';
+
+export { LlmArenaBattle } from './ai/LlmArenaBattle';
+export type {
+  LlmArenaBattleProps,
+  ArenaVoteChoice,
+  ArenaModelSpec,
+  ArenaMatchup,
+} from './ai/LlmArenaBattle';
+export { EvalBenchmarkMatrix } from './ai/EvalBenchmarkMatrix';
+export type {
+  EvalBenchmarkMatrixProps,
+  BenchmarkSuiteId,
+  EvalCaseCell,
+} from './ai/EvalBenchmarkMatrix';
+export { ModelRouterFlow } from './ai/ModelRouterFlow';
+export type { ModelRouterFlowProps, RouterLaneId, RouterTestQuery } from './ai/ModelRouterFlow';
+export { GuardrailShieldPanel } from './ai/GuardrailShieldPanel';
+export type {
+  GuardrailShieldPanelProps,
+  GuardrailPayloadKind,
+  DetectorId,
+  DetectorVerdict,
+  GuardrailPayloadPreset,
+} from './ai/GuardrailShieldPanel';
+export { TokenCostEstimator } from './ai/TokenCostEstimator';
+export type { TokenCostEstimatorProps, ModelTierId } from './ai/TokenCostEstimator';
+export { EmbeddingClusterMap } from './ai/EmbeddingClusterMap';
+export type {
+  EmbeddingClusterMapProps,
+  EmbeddingClusterId,
+  EmbeddingNode,
+} from './ai/EmbeddingClusterMap';
+export { AgentLoopMonitor } from './ai/AgentLoopMonitor';
+export type { AgentLoopMonitorProps, AgentStepSample } from './ai/AgentLoopMonitor';
+export { FineTuneLossCurve } from './ai/FineTuneLossCurve';
+export type { FineTuneLossCurveProps, TrainingRunId } from './ai/FineTuneLossCurve';

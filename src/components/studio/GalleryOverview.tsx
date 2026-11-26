@@ -988,7 +988,7 @@ export const GalleryOverview: React.FC<GalleryOverviewProps> = ({
                 type="text"
                 value={searchQuery}
                 onChange={(e) => onSearchChange(e.target.value)}
-                placeholder="Search 228 components, families, tags, engines..."
+                placeholder="Search 252 components, families, tags, engines..."
                 aria-label="Search catalog components"
                 className="h-8 w-full rounded-md border border-[#2A2F40] bg-[#161922] pr-8 pl-8 text-[12.5px] text-[#ECEEF2] placeholder-[#636875] outline-none transition-colors focus:border-[#3B82F6]"
               />

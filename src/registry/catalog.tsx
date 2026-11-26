@@ -37,6 +37,9 @@ import { WAVE7_ARCADE_CATALOG } from './catalogWave7Arcade';
 import { WAVE7_CREATIVE_CATALOG } from './catalogWave7Creative';
 import { WAVE7_NODES_CATALOG } from './catalogWave7Nodes';
 import { WAVE7_TELEMETRY_CATALOG } from './catalogWave7Telemetry';
+import { WAVE8_AI_AGENTS_CATALOG } from './catalogWave8AIAgents';
+import { WAVE8_AI_CHAT_CATALOG } from './catalogWave8AIChat';
+import { WAVE8_AI_EVALS_CATALOG } from './catalogWave8AIEvals';
 import {
   AsciiFlowField,
   ComparisonLens,
@@ -1057,4 +1060,7 @@ export const COMPONENT_CATALOG: ComponentEntry[] = [
   ...WAVE7_CREATIVE_CATALOG,
   ...WAVE7_NODES_CATALOG,
   ...WAVE7_TELEMETRY_CATALOG,
+  ...WAVE8_AI_AGENTS_CATALOG,
+  ...WAVE8_AI_CHAT_CATALOG,
+  ...WAVE8_AI_EVALS_CATALOG,
 ];

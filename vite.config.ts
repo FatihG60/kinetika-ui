@@ -23,10 +23,14 @@ export default defineConfig({
           if (!norm.includes('?raw') && /\/src\/components\/kit\/(devtools|commerce|audio|spatial|collab|layouts)\//.test(norm)) {
             return 'kit-wave6';
           }
-          if (!norm.includes('?raw') && /\/src\/components\/kit\/(ai|controls|blocks|dataviz)\//.test(norm)) {
+          if (!norm.includes('?raw') && /\/src\/components\/kit\/ai\//.test(norm)) {
+            return 'kit-ai';
+          }
+          if (!norm.includes('?raw') && /\/src\/components\/kit\/(controls|blocks|dataviz)\//.test(norm)) {
             return 'kit-app-ui';
           }
           if (norm.includes('/src/components/kit/') && !norm.includes('?raw')) return 'kit-components';
+          if (norm.includes('/src/registry/catalogWave8')) return 'catalog-wave8';
           if (/\/src\/registry\/catalogWave7(Optics|Mechanical|Arcade)/.test(norm)) return 'catalog-wave7a';
           if (/\/src\/registry\/catalogWave7(Creative|Nodes|Telemetry)/.test(norm)) return 'catalog-wave7b';
           if (norm.includes('/src/registry/catalogWave6')) return 'catalog-wave6';

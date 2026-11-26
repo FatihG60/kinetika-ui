@@ -1,8 +1,8 @@
 {
   "name": "kinetika-ui",
   "private": false,
-  "version": "1.0.0",
-  "description": "Interactive React 19 & TypeScript component studio with 228 animated components across 22 categories.",
+  "version": "1.1.0",
+  "description": "Interactive React 19 & TypeScript component studio with 252 animated components across 22 categories.",
   "license": "MIT",
   "repository": {
     "type": "git",
