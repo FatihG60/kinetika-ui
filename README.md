@@ -1,75 +1,303 @@
-# Kinetika UI
+<div align="center">
+  <img src="./docs/banner.svg" alt="Kinetika UI Banner" width="100%" />
 
-An interactive React 19, TypeScript, and Tailwind CSS v4 component studio featuring **228 clean-room animated primitives across 22 categories** spanning WebGL2 shaders, Canvas 2D simulations, spring physics, analog instruments, micro-games, creative tools, visual node graphs, and telemetry HUDs.
+  <br />
+  <br />
 
-## Studio Highlights
+  <p>
+    <strong>Interactive React 19 + TypeScript component studio with 228 clean-room animated primitives across 22 categories and 5 rendering engines.</strong>
+  </p>
 
-- **228 Interactive Components / 22 Categories** organized across Core & Visual, App & Systems, and Interactive Labs.
-- **2-Pane Gallery Browser** with a grouped desktop category rail, live render engine filter (`WebGL`, `Canvas`, `Physics`, `CSS 3D`, `SVG`), grid density toggle (`3-col` / `4-col`), quick TSX copy, and persistent `localStorage` bookmarks.
-- **Command Quick-Jump (`Ctrl+K` / `Cmd+K`)** with fuzzy scoring across names, categories, tags, and engines plus quick studio commands.
-- **Live Stage Workspace** with collapsible category accordions, Focus/Zen fullscreen mode (`F`), 4 canvas backgrounds (`Dots`, `Grid`, `Dark`, `Check`), `Stage` / `Landing` / `Card` / `Mobile` viewport frames, and URL hash deep linking (`#studio/<id>`).
-- **Syntax-Highlighted Source & Inspector** with live JSX usage snippet generation, `.tsx` download, progress-filled range sliders, modified prop indicators, and curated presets per component.
-- **Zero External Runtime Media** — every shader, particle system, vector instrument, and Web Audio synth runs offline with `dt` clamping, `ResizeObserver`, `prefers-reduced-motion`, and user-gesture audio gating.
+  <p>
+    <img src="https://img.shields.io/badge/React-19.0-161922?style=flat-square&logo=react&logoColor=60A5FA&labelColor=0F1117" alt="React 19" />
+    <img src="https://img.shields.io/badge/TypeScript-5.7-161922?style=flat-square&logo=typescript&logoColor=3B82F6&labelColor=0F1117" alt="TypeScript 5.7" />
+    <img src="https://img.shields.io/badge/Vite-6.2-161922?style=flat-square&logo=vite&logoColor=60A5FA&labelColor=0F1117" alt="Vite 6" />
+    <img src="https://img.shields.io/badge/Tailwind_CSS-v4-161922?style=flat-square&logo=tailwindcss&logoColor=38BDF8&labelColor=0F1117" alt="Tailwind CSS v4" />
+    <img src="https://img.shields.io/badge/Components-228-3B82F6?style=flat-square&labelColor=0F1117" alt="228 Components" />
+    <img src="https://img.shields.io/badge/Categories-22-161922?style=flat-square&labelColor=0F1117" alt="22 Categories" />
+    <img src="https://img.shields.io/badge/License-MIT-161922?style=flat-square&labelColor=0F1117" alt="MIT License" />
+  </p>
 
-## Category Catalog (22 Categories / 228 Components)
+  <p>
+    <a href="#showcase">Showcase</a>
+    &nbsp;&middot;&nbsp;
+    <a href="#studio-features">Studio Features</a>
+    &nbsp;&middot;&nbsp;
+    <a href="#component-catalog">Component Catalog (228)</a>
+    &nbsp;&middot;&nbsp;
+    <a href="#quick-start">Quick Start</a>
+    &nbsp;&middot;&nbsp;
+    <a href="#architecture">Architecture</a>
+    &nbsp;&middot;&nbsp;
+    <a href="#keyboard-shortcuts">Shortcuts</a>
+  </p>
+</div>
 
-| Group | Category ID | Label | Count |
-| --- | --- | --- | ---: |
-| Core & Visual | `text` | Text | 15 |
-| Core & Visual | `backgrounds` | Backgrounds | 22 |
-| Core & Visual | `images` | Images & Galleries | 15 |
-| Core & Visual | `interface` | Interface | 21 |
-| Core & Visual | `tactile` | 3D & Tactile | 16 |
-| Core & Visual | `cursors` | Cursors | 11 |
-| App & Systems | `ai` | AI & Agent UI | 8 |
-| App & Systems | `controls` | Controls & Forms | 8 |
-| App & Systems | `blocks` | Marketing & Sections | 8 |
-| App & Systems | `dataviz` | Data & Navigation | 8 |
-| App & Systems | `devtools` | DevTools & Code | 8 |
-| App & Systems | `commerce` | Commerce & Fintech | 8 |
-| App & Systems | `collab` | Collaboration | 8 |
-| App & Systems | `layouts` | Loaders & Motion | 8 |
-| Interactive Labs | `audio` | Audio & Media | 8 |
-| Interactive Labs | `spatial` | Spatial & Canvas Labs | 8 |
-| Interactive Labs | `optics` | Optics & Shaders | 8 |
-| Interactive Labs | `mechanical` | Analog & Horology | 8 |
-| Interactive Labs | `arcade` | Micro-Games & Toys | 8 |
-| Interactive Labs | `creative` | Creative & Design Tools | 8 |
-| Interactive Labs | `nodes` | Nodes & Visual Flows | 8 |
-| Interactive Labs | `telemetry` | Sci-Fi HUD & Telemetry | 8 |
-| **Total** | **22 Categories** | **All Primitives** | **228** |
+---
 
-## Getting Started
+## Overview
+
+**Kinetika UI** is a self-contained React 19 + TypeScript component library and interactive playground. Rather than bundling heavyweight external runtimes or remote media assets, every shader, physics simulation, mechanical instrument, micro-game, visual graph, and HUD component is engineered from scratch in strict TypeScript with live studio controls, preset configurations, copy-paste TSX source inspection, and responsive dark telemetry aesthetics.
+
+---
+
+## Showcase
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="./docs/screenshots/gallery-overview.png">
+        <img src="./docs/screenshots/gallery-overview.png" alt="Kinetika UI 2-Pane Gallery Browser" width="100%" />
+      </a>
+      <p align="center"><strong>2-Pane Catalog Gallery</strong> &mdash; Grouped domain rail, live render engine filters, Spotlight picks, and 3/4-column grid density toggle.</p>
+    </td>
+    <td width="50%" valign="top">
+      <a href="./docs/screenshots/studio-raymarch-sdf.png">
+        <img src="./docs/screenshots/studio-raymarch-sdf.png" alt="RaymarchSdfSculptor WebGL Studio" width="100%" />
+      </a>
+      <p align="center"><strong>WebGL2 SDF Raymarcher</strong> &mdash; Real-time smooth-min GLSL sculpture with collapsible accordion sidebar and cobalt-filled sliders.</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="./docs/screenshots/studio-prism-dispersion.png">
+        <img src="./docs/screenshots/studio-prism-dispersion.png" alt="PrismDispersionLab Canvas 2D Optics" width="100%" />
+      </a>
+      <p align="center"><strong>Snell Optical Raytracer</strong> &mdash; Interactive 400&ndash;700nm Cauchy spectral dispersion, internal reflection tracking, and surface normals.</p>
+    </td>
+    <td width="50%" valign="top">
+      <a href="./docs/screenshots/studio-step-sequencer.png">
+        <img src="./docs/screenshots/studio-step-sequencer.png" alt="StepSequencer Drum & Synth Matrix" width="100%" />
+      </a>
+      <p align="center"><strong>Audio &amp; Rhythm Studio</strong> &mdash; 4x16 pattern sequencer with BPM/swing sliders and gesture-gated Web Audio drum synthesis.</p>
+    </td>
+  </tr>
+</table>
+
+---
+
+## Studio Features
+
+- **2-Pane Catalog Explorer:** Dedicated desktop category rail grouped into **Core & Visual**, **App & Systems**, and **Interactive Labs**, paired with a slim single-row sticky toolbar, editorial Spotlight picks, `Surprise Me` launcher, and `3-col` / `4-col` card density switch.
+- **Quick-Jump Command Palette (`Ctrl+K` / `Cmd+K`):** Instant fuzzy scoring across all `228` component names, categories, tags, and render engines alongside studio actions (`Open Catalog Gallery`, `Surprise Me`, `Focus Mode`).
+- **Live Workspace Stage:** Switch seamlessly between **Preview**, **Source** (zero-dependency TSX syntax highlighting + `.tsx` download + live usage snippet), and **Props** documentation tabs.
+- **Viewport & Canvas Surfaces:** Test any component across `Stage`, `Landing` hero frame, `Card`, and `Mobile` (`390px`) containers over `Dots`, `Grid` blueprint, `Dark`, or `Check` stage backgrounds, or press `F` for distraction-free **Focus Mode**.
+- **Interactive Prop Inspector:** Real-time range sliders with cobalt progress fill (`--range-pct`), color pickers, switches, selects, curated presets per component, modified indicator dots, and `Reset (N)` change tracking.
+- **Bookmarks & Deep Linking:** Persistent `localStorage` component favorites across Gallery, Sidebar, Quick-Jump, and Stage plus URL hash state (`#gallery/<category>` and `#studio/<component-id>`).
+
+---
+
+## Component Catalog
+
+All **228 components** across **22 categories** include at least **3 curated presets**, live inspector controls, TypeScript prop documentation, and raw TSX source code (`?raw`).
+
+| Domain Group | Category ID | Label | Count | Highlight Primitives |
+| --- | --- | --- | ---: | --- |
+| **Core & Visual** | `text` | Text | 15 | `KineticDecodeText`, `AsciiRippleText`, `SplitFlipText`, `ParticleText` |
+| **Core & Visual** | `backgrounds` | Backgrounds | 22 | `AuroraVeil`, `CausticWater`, `WarpTunnel`, `TopographicLines` |
+| **Core & Visual** | `images` | Images & Galleries | 15 | `ComparisonLens`, `ShaderRevealCard`, `ZoomLoupe`, `AccordionGallery` |
+| **Core & Visual** | `interface` | Interface | 21 | `TerminalReplay`, `CodeMorph`, `CreditCard3D`, `PipelineFlow` |
+| **Core & Visual** | `tactile` | 3D & Tactile | 16 | `BlackHole`, `LiquidOrb`, `TactileKeycaps`, `ReceiptPrinter` |
+| **Core & Visual** | `cursors` | Cursors | 11 | `KineticCursor`, `PixelMagnetCursor`, `DraftingCursor`, `DitherCursor` |
+| **App & Systems** | `ai` | AI & Agent UI | 8 | `AgentReasoningTrace`, `PromptComposer`, `VoiceWaveformOrb`, `ToolCallTimeline` |
+| **App & Systems** | `controls` | Controls & Forms | 8 | `CommandPalette`, `RadialMenu`, `SpringTabs`, `DateRangeStrip` |
+| **App & Systems** | `blocks` | Marketing & Sections | 8 | `BentoFeatureGrid`, `PricingMatrix`, `ChangelogTimeline`, `ComparisonTable` |
+| **App & Systems** | `dataviz` | Data & Navigation | 8 | `HeatmapCalendar`, `RadialGaugeCluster`, `KanbanMiniBoard`, `SparklineTable` |
+| **App & Systems** | `devtools` | DevTools & Code | 8 | `DiffViewer`, `JsonTreeInspector`, `ApiRequestPlayground`, `RegexTesterLab` |
+| **App & Systems** | `commerce` | Commerce & Fintech | 8 | `OrderBookDepth`, `CheckoutCardForm`, `CryptoTickerTape`, `InvoiceLedgerCard` |
+| **App & Systems** | `collab` | Collaboration | 8 | `LiveCursorPresence`, `CommentPinBoard`, `PermissionMatrix`, `VersionHistoryRail` |
+| **App & Systems** | `layouts` | Loaders & Motion | 8 | `MorphingModalDialog`, `SpotlightSearchOverlay`, `MagneticNavRail`, `KineticSpinnerSet` |
+| **Interactive Labs** | `audio` | Audio & Media | 8 | `StepSequencer`, `SpectrumAnalyzer`, `SynthPadXY`, `EqualizerCurve` |
+| **Interactive Labs** | `spatial` | Spatial & Canvas Labs | 8 | `BoidsFlockCanvas`, `VoronoiTessellation`, `GravityWellSim`, `IsometricVoxelPad` |
+| **Interactive Labs** | `optics` | Optics & Shaders | 8 | `PrismDispersionLab`, `RaymarchSdfSculptor`, `ChromaticLensCard`, `ReactionDiffusionPad` |
+| **Interactive Labs** | `mechanical` | Analog & Horology | 8 | `SplitFlapBoard`, `NixieTubeClock`, `PatchBayMatrix`, `AnalogVuConsole` |
+| **Interactive Labs** | `arcade` | Micro-Games & Toys | 8 | `SandPhysicsSandbox`, `HexTilePathfinder`, `ElasticStringHarp`, `CircuitLogicSandbox` |
+| **Interactive Labs** | `creative` | Creative & Design Tools | 8 | `CubicBezierEditor`, `MeshGradientStudio`, `PixelSpriteEditor`, `ColorHarmonyWheel` |
+| **Interactive Labs** | `nodes` | Nodes & Visual Flows | 8 | `NodeGraphEditor`, `StateMachineCanvas`, `GitBranchVisualizer`, `DataFlowSankey` |
+| **Interactive Labs** | `telemetry` | Sci-Fi HUD & Telemetry | 8 | `OrbitalGlobeTracker`, `RadarSweepScope`, `FlightAttitudeHud`, `SystemTopologyMap` |
+| **Total** | **22 Categories** | **All Primitives** | **228** | **Zero external runtime media or API calls** |
+
+<details>
+<summary><strong>Browse Core & Visual Components (100 Components)</strong></summary>
+
+- **Text (15):** `AsciiRippleText`, `BlurHighlight`, `GlitchText`, `KineticDecodeText`, `KineticMarquee`, `LetterSwap3D`, `ParticleText`, `RedactedReveal`, `SignalType`, `SplitFlipText`, `SpringLettering`, `TextCube`, `TextPath`, `TextScatter`, `WaveType`
+- **Backgrounds (22):** `AsciiFlowField`, `AuroraVeil`, `CausticWater`, `ChromaGrid`, `CircuitFlash`, `ConstellationNet`, `DottedWaveField`, `FluidGradient`, `GlassCoins`, `GlassKeys`, `GlitterWarp`, `GrainMass`, `LightBeams`, `LightspeedField`, `MatrixRain`, `NeonRain`, `PerspectiveGrid`, `ShaderWaves`, `SpectralTiles`, `StippleGradient`, `TopographicLines`, `WarpTunnel`
+- **Images & Galleries (15):** `AccordionGallery`, `CircleGallery`, `CircleStack`, `ComparisonLens`, `DraggableGrid`, `HoverPreviewList`, `InfiniteGallery`, `LiquidSwap`, `ParallaxCarousel`, `PixelReveal`, `PixelateHover`, `RotatingCards`, `ScrollStoryDeck`, `ShaderRevealCard`, `ZoomLoupe`
+- **Interface (21):** `AnimatedList`, `ArcList`, `BrowserWindow`, `CardSpread`, `ChromaCard`, `ClickStack`, `CodeMorph`, `CommandDock`, `CreditCard3D`, `DepthTiltCard`, `DeviceMockup`, `FrameBorder`, `InstrumentDial`, `ParticleChart`, `PipelineFlow`, `SignalMap`, `SignaturePad`, `SimpleGraph`, `StoryPlayer`, `TerminalReplay`, `WaveformPlayer`
+- **3D & Tactile (16):** `BlackHole`, `ChromeOrbit`, `ElasticSticker`, `FogSphere`, `LiquidOrb`, `MagneticSwitch`, `OrbitalSphere`, `PageFlip`, `PhotonKnot`, `PinScreen`, `PortalVortex`, `ReceiptPrinter`, `ScratchCard`, `SpinViewer`, `TactileKeycaps`, `TumbleWall`
+- **Cursors (11):** `ArcCursor`, `AsciiCursor`, `DitherCursor`, `DraftingCursor`, `GlassCursor`, `GyroscopeCursor`, `KineticCursor`, `LabelOrbitCursor`, `PixelMagnetCursor`, `RibbonPulseCursor`, `TesseraTrail`
+
+</details>
+
+<details>
+<summary><strong>Browse App & Systems Components (64 Components)</strong></summary>
+
+- **AI & Agent UI (8):** `AgentReasoningTrace`, `CitationSpotlight`, `ContextWindowMeter`, `ModelCompareMatrix`, `PromptComposer`, `StreamingMarkdown`, `ToolCallTimeline`, `VoiceWaveformOrb`
+- **Controls & Forms (8):** `CommandPalette`, `DateRangeStrip`, `MagneticButton`, `OtpCodeInput`, `RadialMenu`, `SegmentedSlider`, `SpringTabs`, `TagTokenInput`
+- **Marketing & Sections (8):** `BentoFeatureGrid`, `ChangelogTimeline`, `ComparisonTable`, `FaqAccordion`, `HeroSplitShowcase`, `MetricTickerBand`, `PricingMatrix`, `TestimonialWall`
+- **Data & Navigation (8):** `FileTreeExplorer`, `HeatmapCalendar`, `KanbanMiniBoard`, `RadialGaugeCluster`, `SparklineTable`, `SplitResizablePane`, `StepperFlow`, `ToastStack`
+- **DevTools & Code (8):** `ApiRequestPlayground`, `CronScheduleBuilder`, `DiffViewer`, `EnvVaultEditor`, `JsonTreeInspector`, `LogStreamConsole`, `RegexTesterLab`, `ShortcutCheatSheet`
+- **Commerce & Fintech (8):** `CartDrawerMini`, `CheckoutCardForm`, `CryptoTickerTape`, `CurrencyConverter`, `InvoiceLedgerCard`, `OrderBookDepth`, `ProductVariantPicker`, `SubscriptionUsageMeter`
+- **Collaboration (8):** `ActivityFeedStream`, `CommentPinBoard`, `LiveCursorPresence`, `NotificationCenter`, `PermissionMatrix`, `PresenceAvatarStack`, `ReactionPickerBar`, `VersionHistoryRail`
+- **Loaders & Motion (8):** `ContextMenuSurface`, `EmptyStateCanvas`, `KineticSpinnerSet`, `MagneticNavRail`, `MorphingModalDialog`, `ProgressRingStepper`, `SkeletonShimmerCard`, `SpotlightSearchOverlay`
+
+</details>
+
+<details>
+<summary><strong>Browse Interactive Labs Components (64 Components)</strong></summary>
+
+- **Audio & Media (8):** `AudioMixerRack`, `EqualizerCurve`, `OscilloscopeMonitor`, `SpectrumAnalyzer`, `StepSequencer`, `SynthPadXY`, `VideoTimelineScrubber`, `VinylTurntable`
+- **Spatial & Canvas Labs (8):** `BoidsFlockCanvas`, `GameOfLifeGrid`, `GravityWellSim`, `IsometricVoxelPad`, `LSystemBotany`, `MagneticCompassField`, `PendulumWave`, `VoronoiTessellation`
+- **Optics & Shaders (8):** `ChromaticLensCard`, `HolographicFoilBadge`, `KaleidoscopeMirror`, `LaserMirrorBench`, `MoireInterferenceStudio`, `PrismDispersionLab`, `RaymarchSdfSculptor`, `ReactionDiffusionPad`
+- **Analog & Horology (8):** `AnalogVuConsole`, `ChronographWatch`, `FlipDotMatrix`, `MechanicalCounterWheel`, `NixieTubeClock`, `PatchBayMatrix`, `RotarySafeDial`, `SplitFlapBoard`
+- **Micro-Games & Toys (8):** `CircuitLogicSandbox`, `ElasticStringHarp`, `HexTilePathfinder`, `LightsOutGrid`, `MagnetMarbleMaze`, `MiniSynthRhythmTap`, `SandPhysicsSandbox`, `TypingVelocityArena`
+- **Creative & Design Tools (8):** `ColorHarmonyWheel`, `CubicBezierEditor`, `GridBlueprintBuilder`, `MeshGradientStudio`, `NoiseTextureForge`, `PixelSpriteEditor`, `SvgPathMorphStudio`, `TypographyScaleLab`
+- **Nodes & Visual Flows (8):** `DataFlowSankey`, `DecisionTreeExplorer`, `DependencyOrbitGraph`, `GitBranchVisualizer`, `NodeGraphEditor`, `RadialMindMap`, `ShaderNodePipeline`, `StateMachineCanvas`
+- **Sci-Fi HUD & Telemetry (8):** `BiometricPulseMonitor`, `FlightAttitudeHud`, `OrbitalGlobeTracker`, `RadarSweepScope`, `SatelliteLinkTelemetry`, `SeismographDrum`, `SystemTopologyMap`, `ThermalHeatmapMatrix`
+
+</details>
+
+---
+
+## Quick Start
+
+### Run the Interactive Studio Locally
 
 ```bash
+git clone https://github.com/FatihG60/kinetika-ui.git
+cd kinetika-ui
 npm install
 npm run dev
 ```
 
-Build for production (strict TypeScript + Vite bundle):
+Open `http://localhost:5173` (or run `npm run build` for strict TypeScript checking + production bundle output in `dist/`).
 
-```bash
-npm run build
+### Copy-Paste Component Usage
+
+Every primitive is also re-exported from [`src/components/kit/index.ts`](./src/components/kit/index.ts) or can be copied standalone from the Studio **Source** tab:
+
+```tsx
+import {
+  PrismDispersionLab,
+  RaymarchSdfSculptor,
+  SplitFlapBoard,
+} from './components/kit';
+
+export function ShowcaseSection() {
+  return (
+    <div className="grid gap-6">
+      <RaymarchSdfSculptor
+        smoothness={0.45}
+        speed={0.8}
+        fresnelPower={2.6}
+        primitiveScale={1.0}
+        coreColor="#162244"
+        accentColor="#3B82F6"
+      />
+
+      <PrismDispersionLab
+        ior={1.84}
+        dispersion={0.36}
+        beamAngleDeg={-4}
+        rayCount={17}
+        showNormals
+      />
+
+      <SplitFlapBoard
+        preset="telemetry"
+        text="ORBIT 412 KM|VEL 7.66 KM/S"
+        flipSpeedMs={90}
+        staggerMs={28}
+      />
+    </div>
+  );
+}
 ```
+
+---
+
+## Architecture
+
+### Rendering & Chunking Pipeline
+
+`vite.config.ts` isolates `?raw` source imports from executable modules, extracts the shared `setupShaderCanvas` WebGL utility (`kit-webgl`), and splits kit waves into balanced asynchronous chunks for zero circular warnings.
+
+```mermaid
+flowchart LR
+  Studio["Studio Shell (TopBar, GalleryOverview, Sidebar, StageWorkspace, InspectorPanel)"] --> Catalog["src/registry/catalog.tsx (22 Categories / 228 Entries)"]
+  Catalog -->|"?raw source strings"| WaveCats["catalogWave2 .. catalogWave7*"]
+  Studio --> Barrel["src/components/kit/index.ts"]
+  Barrel --> WebGLUtil["kit-webgl (shaderUtils.ts)"]
+  Barrel --> CoreKit["kit-components (text, backgrounds, images, interface, tactile, cursors)"]
+  Barrel --> AppKit["kit-app-ui & kit-wave6 (AI, Controls, Blocks, DataViz, DevTools, Commerce, Audio, Spatial, Collab, Layouts)"]
+  Barrel --> LabKit["kit-wave7a & kit-wave7b (Optics, Mechanical, Arcade, Creative, Nodes, Telemetry)"]
+  WebGLUtil --> LabKit
+  WebGLUtil --> CoreKit
+```
+
+### Project Structure
+
+```text
+kinetika-ui/
+├── docs/
+│   ├── banner.svg                 # Vector hero banner
+│   └── screenshots/               # Verified Gallery & Studio screenshots
+├── src/
+│   ├── components/
+│   │   ├── kit/                   # 228 components grouped across 22 folders + webgl/shaderUtils.ts
+│   │   └── studio/                # GalleryOverview, Sidebar, StageWorkspace, InspectorPanel, TopBar, CommandQuickJump
+│   ├── registry/                  # catalog.tsx + modular wave catalog definitions
+│   ├── types/studio.ts            # CategoryId, EngineKind, ControlDef, ComponentEntry contracts
+│   ├── App.tsx                    # State persistence, URL hash routing, keyboard shortcuts
+│   └── index.css                  # Tailwind v4 tokens, studio surfaces, range slider fill track
+├── vite.config.ts                 # Clean manualChunks isolation
+├── package.json
+└── LICENSE
+```
+
+---
+
+## Engineering Guarantees
+
+- **Strict TypeScript & React 19 Compliance:** All `273` TypeScript/TSX modules pass `tsc --noEmit` with initialized `useRef` generics and React StrictMode-pure state updaters.
+- **Deterministic Frame Safety:** All `requestAnimationFrame` physics and shader loops clamp `dt` (`<= 0.05s`), guard finite numbers, observe container bounds with `ResizeObserver`, cap device pixel ratio (`Math.min(dpr, 2)`), pause when `document.hidden`, and honor `prefers-reduced-motion`.
+- **Browser-Safe Web Audio:** Audio components (`SpectrumAnalyzer`, `StepSequencer`, `SynthPadXY`, `MiniSynthRhythmTap`, `ElasticStringHarp`) construct `AudioContext` strictly inside user gesture handlers, guard output via `DynamicsCompressorNode`, and close contexts on unmount.
+- **Exact Control Step Alignment:** Every `range` control default and all 3 presets per component align mathematically (`min + k * step`) to prevent browser slider snapping drift.
+
+---
 
 ## Keyboard Shortcuts
 
-| Shortcut | Action |
+| Shortcut | Scope | Action |
+| --- | --- | --- |
+| `Ctrl+K` / `Cmd+K` | Global | Open Quick-Jump Command Palette |
+| `/` | Global | Focus Catalog, Sidebar search, or Quick-Jump |
+| `F` | Studio | Toggle distraction-free Focus Mode (hide sidebars) |
+| `R` | Studio | Replay active component animation (`replayKey++`) |
+| `[` / `]` | Studio | Step to previous / next component in catalog |
+| `Esc` | Global | Close Quick-Jump palette or exit Focus Mode |
+
+---
+
+## Scripts
+
+| Command | Description |
 | --- | --- |
-| `Ctrl+K` / `Cmd+K` | Open Quick-Jump Command Palette |
-| `/` | Focus Catalog or Sidebar search input |
-| `F` | Toggle Studio Focus / Zen Mode |
-| `R` | Replay active component animation |
-| `[` / `]` | Previous / Next component in Studio |
-| `Esc` | Close Quick-Jump modal or exit Focus Mode |
+| `npm run dev` | Start Vite development server with HMR |
+| `npm run build` | Run `tsc --noEmit` followed by production Vite build in `dist/` |
+| `npm run preview` | Preview the production `dist/` bundle locally |
 
-## Tech Stack
+---
 
-- **React 19** (`useRef` strict typing, StrictMode-pure state updates)
-- **TypeScript 5.7** (`tsc --noEmit` strict mode)
-- **Vite 6** + **Tailwind CSS v4**
-- **Lucide React** (1.5px stroke SVG iconography)
+## Contributing
+
+Contributions adding new clean-room primitives or visual studios are welcome:
+
+1. Create your self-contained component under the appropriate `src/components/kit/<category>/` folder without external URLs or runtime assets.
+2. Export both the component and its `Props` interface from `src/components/kit/index.ts`.
+3. Register its `ComponentEntry` (defaults, 3 step-aligned presets, controls, `propDocs`, and `?raw` source import) in the corresponding `src/registry/catalog*.tsx` file.
+4. Run `npm run build` to verify strict TypeScript checks and clean Vite chunk output before opening a pull request.
 
 ## License
 
-[MIT](./LICENSE) — Copyright (c) 2026 FatihG60
+[MIT](./LICENSE) &mdash; Copyright &copy; 2026 [FatihG60](https://github.com/FatihG60)

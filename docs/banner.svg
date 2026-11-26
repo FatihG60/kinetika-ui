@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="1200" height="280" fill="none">
+  <defs>
+    <linearGradient id="bg-base" x1="0" y1="0" x2="1200" y2="280" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#07080C" />
+      <stop offset="50%" stop-color="#0A0D14" />
+      <stop offset="100%" stop-color="#080A10" />
+    </linearGradient>
+    <radialGradient id="cobalt-glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(940 120) rotate(165) scale(460 220)">
+      <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.28" />
+      <stop offset="55%" stop-color="#1D4ED8" stop-opacity="0.09" />
+      <stop offset="100%" stop-color="#0A0B0E" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="left-glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(150 90) rotate(25) scale(260 150)">
+      <stop offset="0%" stop-color="#60A5FA" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#0A0B0E" stop-opacity="0" />
+    </radialGradient>
+    <pattern id="dot-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1" fill="#1E2434" />
+    </pattern>
+    <linearGradient id="line-fade" x1="680" y1="0" x2="1150" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3B82F6" stop-opacity="0" />
+      <stop offset="50%" stop-color="#60A5FA" stop-opacity="0.7" />
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="prism-fill" x1="900" y1="54" x2="1050" y2="216" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#60A5FA" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#3B82F6" stop-opacity="0.04" />
+    </linearGradient>
+  </defs>
+
+  <!-- Outer Frame -->
+  <rect x="1" y="1" width="1198" height="278" rx="16" fill="url(#bg-base)" stroke="#1E2230" stroke-width="1.5" />
+  <rect x="2" y="2" width="1196" height="276" rx="15" fill="url(#dot-grid)" opacity="0.85" />
+  <rect x="2" y="2" width="1196" height="276" rx="15" fill="url(#cobalt-glow)" />
+  <rect x="2" y="2" width="1196" height="276" rx="15" fill="url(#left-glow)" />
+
+  <!-- Right Side Geometric Optics / Telemetry Artwork -->
+  <g opacity="0.95">
+    <circle cx="980" cy="140" r="102" stroke="#1E2638" stroke-width="1" stroke-dasharray="4 6" />
+    <circle cx="980" cy="140" r="72" stroke="#25314B" stroke-width="1" />
+    <path d="M720 156 L925 130" stroke="#ECEEF2" stroke-width="2.2" stroke-opacity="0.75" />
+    <path d="M925 130 L1018 148" stroke="#60A5FA" stroke-width="1.8" stroke-opacity="0.85" />
+    <path d="M1018 148 L1132 108" stroke="#60A5FA" stroke-width="1.6" stroke-opacity="0.85" />
+    <path d="M1018 148 L1138 134" stroke="#38BDF8" stroke-width="1.6" stroke-opacity="0.85" />
+    <path d="M1018 148 L1136 160" stroke="#34D399" stroke-width="1.6" stroke-opacity="0.8" />
+    <path d="M1018 148 L1128 186" stroke="#A78BFA" stroke-width="1.6" stroke-opacity="0.75" />
+    <polygon points="980,68 1044,186 916,186" fill="url(#prism-fill)" stroke="#60A5FA" stroke-opacity="0.65" stroke-width="1.5" />
+    <circle cx="980" cy="68" r="3" fill="#ECEEF2" />
+    <circle cx="1044" cy="186" r="3" fill="#ECEEF2" />
+    <circle cx="916" cy="186" r="3" fill="#ECEEF2" />
+    <path d="M700 226 H1140" stroke="url(#line-fade)" stroke-width="1" />
+  </g>
+
+  <!-- Brand Mark -->
+  <g transform="translate(64, 54)">
+    <rect x="0" y="0" width="44" height="44" rx="10" fill="#131722" stroke="#2A2F40" stroke-width="1.5" />
+    <rect x="10" y="10" width="10" height="10" rx="2" fill="#ECEEF2" />
+    <rect x="24" y="10" width="10" height="10" rx="2" fill="#3B82F6" />
+    <rect x="10" y="24" width="10" height="10" rx="2" fill="#636875" />
+    <rect x="24.8" y="24.8" width="8.4" height="8.4" rx="1.6" stroke="#ECEEF2" stroke-width="1.8" />
+  </g>
+
+  <!-- Status Pill -->
+  <g transform="translate(124, 63)">
+    <rect x="0" y="0" width="234" height="26" rx="13" fill="#131927" stroke="#26324B" stroke-width="1" />
+    <circle cx="15" cy="13" r="3.5" fill="#3B82F6" />
+    <text x="27" y="17" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#93C5FD" letter-spacing="0.06em">
+      REACT 19 + TYPESCRIPT STUDIO
+    </text>
+  </g>
+
+  <!-- Title -->
+  <text x="64" y="154" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="44" font-weight="700" fill="#ECEEF2" letter-spacing="-0.025em">
+    Kinetika UI
+  </text>
+
+  <!-- Subtitle -->
+  <text x="64" y="186" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#9499A6">
+    228 clean-room interactive primitives across 22 categories — zero external runtime media.
+  </text>
+
+  <!-- Bottom Engine Pills -->
+  <g transform="translate(64, 214)">
+    <rect x="0" y="0" width="88" height="28" rx="6" fill="#121621" stroke="#242A3B" stroke-width="1" />
+    <circle cx="14" cy="14" r="3.2" fill="#60A5FA" />
+    <text x="24" y="18" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#D8DCE6">WebGL2</text>
+
+    <rect x="98" y="0" width="98" height="28" rx="6" fill="#121621" stroke="#242A3B" stroke-width="1" />
+    <circle cx="112" cy="14" r="3.2" fill="#38BDF8" />
+    <text x="122" y="18" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#D8DCE6">Canvas 2D</text>
+
+    <rect x="206" y="0" width="88" height="28" rx="6" fill="#121621" stroke="#242A3B" stroke-width="1" />
+    <circle cx="220" cy="14" r="3.2" fill="#A78BFA" />
+    <text x="230" y="18" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#D8DCE6">Physics</text>
+
+    <rect x="304" y="0" width="88" height="28" rx="6" fill="#121621" stroke="#242A3B" stroke-width="1" />
+    <circle cx="318" cy="14" r="3.2" fill="#34D399" />
+    <text x="328" y="18" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#D8DCE6">CSS 3D</text>
+
+    <rect x="402" y="0" width="70" height="28" rx="6" fill="#121621" stroke="#242A3B" stroke-width="1" />
+    <circle cx="416" cy="14" r="3.2" fill="#94A3B8" />
+    <text x="426" y="18" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#D8DCE6">SVG</text>
+  </g>
+</svg>
