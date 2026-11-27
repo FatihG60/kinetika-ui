@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CATEGORIES, COMPONENT_CATALOG } from './registry/catalog';
+import { TEMPLATES_CATALOG } from './registry/templatesCatalog';
 import { TopBar } from './components/studio/TopBar';
 import type { StudioViewMode } from './components/studio/TopBar';
 import { Sidebar } from './components/studio/Sidebar';
@@ -8,6 +9,7 @@ import { StageWorkspace } from './components/studio/StageWorkspace';
 import type { StageSurface, WorkspaceTab } from './components/studio/StageWorkspace';
 import { InspectorPanel } from './components/studio/InspectorPanel';
 import { CommandQuickJump } from './components/studio/CommandQuickJump';
+import { TemplatesWorkspace } from './components/studio/TemplatesWorkspace';
 import type { CategoryId, ViewportMode } from './types/studio';
 
 const FAVORITES_STORAGE_KEY = 'kinetika-ui:favorites';
@@ -28,29 +30,44 @@ function loadInitialFavorites(): Set<string> {
 interface InitialRoute {
   viewMode: StudioViewMode;
   selectedId: string;
+  selectedTemplateId: string;
   galleryCategory: 'all' | CategoryId;
 }
 
 function parseHashRoute(): InitialRoute {
+  const defaultTemplateId = TEMPLATES_CATALOG[0]?.id ?? 'ai-agent-ide';
   const fallback: InitialRoute = {
     viewMode: 'gallery',
     selectedId: COMPONENT_CATALOG[0].id,
+    selectedTemplateId: defaultTemplateId,
     galleryCategory: 'all',
   };
   if (typeof window === 'undefined') return fallback;
   const hash = window.location.hash.replace(/^#/, '');
   if (!hash) return fallback;
 
+  if (hash === 'templates') {
+    return { ...fallback, viewMode: 'templates' };
+  }
+  if (hash.startsWith('templates/')) {
+    const tid = decodeURIComponent(hash.slice('templates/'.length));
+    const match = TEMPLATES_CATALOG.find((t) => t.id === tid);
+    return {
+      ...fallback,
+      viewMode: 'templates',
+      selectedTemplateId: match ? match.id : defaultTemplateId,
+    };
+  }
   if (hash.startsWith('studio/')) {
     const id = decodeURIComponent(hash.slice('studio/'.length));
     const match = COMPONENT_CATALOG.find((c) => c.id === id);
     if (match) {
-      return { viewMode: 'studio', selectedId: match.id, galleryCategory: 'all' };
+      return { ...fallback, viewMode: 'studio', selectedId: match.id };
     }
   } else if (hash.startsWith('gallery/')) {
     const cat = decodeURIComponent(hash.slice('gallery/'.length)) as CategoryId;
     if (CATEGORIES.some((c) => c.id === cat)) {
-      return { viewMode: 'gallery', selectedId: COMPONENT_CATALOG[0].id, galleryCategory: cat };
+      return { ...fallback, viewMode: 'gallery', galleryCategory: cat };
     }
   }
   return fallback;
@@ -61,6 +78,9 @@ export const App: React.FC = () => {
 
   const [viewMode, setViewMode] = useState<StudioViewMode>(initialRoute.viewMode);
   const [selectedId, setSelectedId] = useState<string>(initialRoute.selectedId);
+  const [selectedTemplateId, setSelectedTemplateId] = useState<string>(
+    initialRoute.selectedTemplateId,
+  );
   const [galleryCategory, setGalleryCategory] = useState<'all' | CategoryId>(
     initialRoute.galleryCategory,
   );
@@ -108,16 +128,18 @@ export const App: React.FC = () => {
       const nextHash =
         viewMode === 'studio'
           ? `#studio/${encodeURIComponent(selectedId)}`
-          : galleryCategory !== 'all'
-            ? `#gallery/${encodeURIComponent(galleryCategory)}`
-            : '#gallery';
+          : viewMode === 'templates'
+            ? `#templates/${encodeURIComponent(selectedTemplateId)}`
+            : galleryCategory !== 'all'
+              ? `#gallery/${encodeURIComponent(galleryCategory)}`
+              : '#gallery';
       if (window.location.hash !== nextHash) {
         window.history.replaceState(null, '', nextHash);
       }
     } catch {
       // History API unavailable
     }
-  }, [galleryCategory, selectedId, viewMode]);
+  }, [galleryCategory, selectedId, selectedTemplateId, viewMode]);
 
   const activeIndex = useMemo(() => {
     const idx = COMPONENT_CATALOG.findIndex((c) => c.id === selectedId);
@@ -125,6 +147,11 @@ export const App: React.FC = () => {
   }, [selectedId]);
 
   const activeEntry = COMPONENT_CATALOG[activeIndex] ?? COMPONENT_CATALOG[0];
+
+  const activeTemplate = useMemo(
+    () => TEMPLATES_CATALOG.find((t) => t.id === selectedTemplateId) ?? TEMPLATES_CATALOG[0],
+    [selectedTemplateId],
+  );
 
   const activeCategoryLabel = useMemo(
     () => CATEGORIES.find((cat) => cat.id === activeEntry.category)?.label ?? activeEntry.category,
@@ -148,12 +175,23 @@ export const App: React.FC = () => {
   const handleSelectComponent = useCallback((id: string) => {
     setSelectedId(id);
     setViewMode('studio');
+    setIsZenMode(false);
     setReplayKey((k) => k + 1);
+  }, []);
+
+  const handleSelectTemplate = useCallback((id: string) => {
+    setSelectedTemplateId(id);
+    setViewMode('templates');
   }, []);
 
   const handleOpenGallery = useCallback(() => {
     setIsZenMode(false);
     setViewMode('gallery');
+  }, []);
+
+  const handleOpenTemplates = useCallback(() => {
+    setIsZenMode(false);
+    setViewMode('templates');
   }, []);
 
   const handleBrowseCategory = useCallback((catId: CategoryId) => {
@@ -164,13 +202,21 @@ export const App: React.FC = () => {
 
   const handleStepComponent = useCallback(
     (delta: -1 | 1) => {
+      if (viewMode === 'templates') {
+        const totalTpl = TEMPLATES_CATALOG.length;
+        if (totalTpl === 0) return;
+        const idx = TEMPLATES_CATALOG.findIndex((t) => t.id === selectedTemplateId);
+        const cur = idx >= 0 ? idx : 0;
+        setSelectedTemplateId(TEMPLATES_CATALOG[(cur + delta + totalTpl) % totalTpl].id);
+        return;
+      }
       const total = COMPONENT_CATALOG.length;
       if (total === 0) return;
       const nextIdx = (activeIndex + delta + total) % total;
       setSelectedId(COMPONENT_CATALOG[nextIdx].id);
       setReplayKey((k) => k + 1);
     },
-    [activeIndex],
+    [activeIndex, selectedTemplateId, viewMode],
   );
 
   const handleSelectRandom = useCallback(() => {
@@ -226,8 +272,10 @@ export const App: React.FC = () => {
   }, []);
 
   const handleCopyTsx = useCallback(async () => {
+    const code =
+      viewMode === 'templates' && activeTemplate ? activeTemplate.sourceCode : activeEntry.sourceCode;
     try {
-      await navigator.clipboard.writeText(activeEntry.sourceCode);
+      await navigator.clipboard.writeText(code);
       setCopiedTop(true);
       if (copyTimerRef.current !== null) {
         window.clearTimeout(copyTimerRef.current);
@@ -236,14 +284,16 @@ export const App: React.FC = () => {
     } catch {
       // Clipboard API unavailable
     }
-  }, [activeEntry.sourceCode]);
+  }, [activeEntry.sourceCode, activeTemplate, viewMode]);
 
   const handleToggleZen = useCallback(() => {
-    setViewMode('studio');
+    if (viewMode === 'gallery') {
+      setViewMode('studio');
+    }
     setIsZenMode((z) => !z);
-  }, []);
+  }, [viewMode]);
 
-  // Studio keyboard shortcuts: Ctrl+K Quick Jump, / focus search, R replay, F focus mode, [ ] prev/next
+  // Studio keyboard shortcuts: Ctrl+K Quick Jump, / search, R replay, F focus mode, [ ] prev/next
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;
@@ -279,7 +329,7 @@ export const App: React.FC = () => {
         e.preventDefault();
         if (viewMode === 'gallery') {
           gallerySearchRef.current?.focus();
-        } else if (!isZenMode) {
+        } else if (viewMode === 'studio' && !isZenMode) {
           sidebarSearchRef.current?.focus();
         } else {
           setIsCommandOpen(true);
@@ -288,15 +338,15 @@ export const App: React.FC = () => {
         if (!e.ctrlKey && !e.metaKey && !e.altKey) {
           setReplayKey((k) => k + 1);
         }
-      } else if ((e.key === 'f' || e.key === 'F') && viewMode === 'studio') {
+      } else if ((e.key === 'f' || e.key === 'F') && viewMode !== 'gallery') {
         if (!e.ctrlKey && !e.metaKey && !e.altKey) {
           e.preventDefault();
           setIsZenMode((z) => !z);
         }
-      } else if (e.key === '[' && viewMode === 'studio') {
+      } else if (e.key === '[' && viewMode !== 'gallery') {
         e.preventDefault();
         handleStepComponent(-1);
-      } else if (e.key === ']' && viewMode === 'studio') {
+      } else if (e.key === ']' && viewMode !== 'gallery') {
         e.preventDefault();
         handleStepComponent(1);
       }
@@ -312,6 +362,7 @@ export const App: React.FC = () => {
         categoryId={activeEntry.category}
         categoryLabel={activeCategoryLabel}
         componentName={activeEntry.name}
+        templateName={activeTemplate?.name}
         viewport={viewport}
         onViewportChange={setViewport}
         copied={copiedTop}
@@ -322,6 +373,7 @@ export const App: React.FC = () => {
           setViewMode(mode);
         }}
         totalCount={COMPONENT_CATALOG.length}
+        templateCount={TEMPLATES_CATALOG.length}
         onOpenCommand={() => setIsCommandOpen(true)}
         onSelectRandom={handleSelectRandom}
         onBrowseCategory={handleBrowseCategory}
@@ -346,6 +398,16 @@ export const App: React.FC = () => {
             onSelectRandom={handleSelectRandom}
           />
         </div>
+      ) : viewMode === 'templates' ? (
+        <TemplatesWorkspace
+          templates={TEMPLATES_CATALOG}
+          components={COMPONENT_CATALOG}
+          selectedTemplateId={selectedTemplateId}
+          onSelectTemplate={handleSelectTemplate}
+          onOpenComponent={handleSelectComponent}
+          isZenMode={isZenMode}
+          onToggleZen={handleToggleZen}
+        />
       ) : (
         <div className="flex min-h-0 flex-1 flex-col md:flex-row overflow-y-auto md:overflow-hidden">
           {!isZenMode && (
@@ -399,11 +461,14 @@ export const App: React.FC = () => {
         isOpen={isCommandOpen}
         onClose={() => setIsCommandOpen(false)}
         components={COMPONENT_CATALOG}
+        templates={TEMPLATES_CATALOG}
         categories={CATEGORIES}
         favoriteIds={favoriteIds}
         onToggleFavorite={handleToggleFavorite}
         onSelectComponent={handleSelectComponent}
+        onSelectTemplate={handleSelectTemplate}
         onOpenGallery={handleOpenGallery}
+        onOpenTemplates={handleOpenTemplates}
         onSelectRandom={handleSelectRandom}
         isZenMode={isZenMode}
         onToggleZen={handleToggleZen}

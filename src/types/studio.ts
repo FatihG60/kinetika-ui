@@ -112,3 +112,26 @@ export interface ComponentEntry {
   renderPreview: (props: Record<string, unknown>, replayKey: number) => ReactNode;
   generateUsage: (props: Record<string, unknown>) => string;
 }
+
+export type TemplateCategory =
+  | 'ai'
+  | 'saas'
+  | 'fintech'
+  | 'devtools'
+  | 'audio'
+  | 'telemetry'
+  | 'creative';
+
+export interface TemplateEntry {
+  id: string;
+  name: string;
+  tagline: string;
+  description: string;
+  category: TemplateCategory;
+  badge: string;
+  accentColor: string;
+  usedComponents: string[];
+  highlights: string[];
+  sourceCode: string;
+  renderTemplate: () => ReactNode;
+}

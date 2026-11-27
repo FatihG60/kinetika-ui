@@ -5,7 +5,7 @@
   <br />
 
   <p>
-    <strong>Interactive React 19 + TypeScript component studio with 252 clean-room animated primitives across 22 categories and 5 rendering engines.</strong>
+    <strong>Interactive React 19 + TypeScript component studio with 252 clean-room animated primitives and 8 ready-made full-page templates across 22 categories and 5 rendering engines.</strong>
   </p>
 
   <p>
@@ -14,6 +14,7 @@
     <img src="https://img.shields.io/badge/Vite-6.2-161922?style=flat-square&logo=vite&logoColor=60A5FA&labelColor=0F1117" alt="Vite 6" />
     <img src="https://img.shields.io/badge/Tailwind_CSS-v4-161922?style=flat-square&logo=tailwindcss&logoColor=38BDF8&labelColor=0F1117" alt="Tailwind CSS v4" />
     <img src="https://img.shields.io/badge/Components-252-3B82F6?style=flat-square&labelColor=0F1117" alt="252 Components" />
+    <img src="https://img.shields.io/badge/Templates-8-3B82F6?style=flat-square&labelColor=0F1117" alt="8 Page Templates" />
     <img src="https://img.shields.io/badge/Categories-22-161922?style=flat-square&labelColor=0F1117" alt="22 Categories" />
     <img src="https://img.shields.io/badge/License-MIT-161922?style=flat-square&labelColor=0F1117" alt="MIT License" />
   </p>
@@ -22,6 +23,8 @@
     <a href="#showcase">Showcase</a>
     &nbsp;&middot;&nbsp;
     <a href="#studio-features">Studio Features</a>
+    &nbsp;&middot;&nbsp;
+    <a href="#ready-made-page-templates">Page Templates (8)</a>
     &nbsp;&middot;&nbsp;
     <a href="#component-catalog">Component Catalog (252)</a>
     &nbsp;&middot;&nbsp;
@@ -83,7 +86,8 @@
 - **Live Workspace Stage:** Switch seamlessly between **Preview**, **Source** (zero-dependency TSX syntax highlighting + `.tsx` download + live usage snippet), and **Props** documentation tabs.
 - **Viewport & Canvas Surfaces:** Test any component across `Stage`, `Landing` hero frame, `Card`, and `Mobile` (`390px`) containers over `Dots`, `Grid` blueprint, `Dark`, or `Check` stage backgrounds, or press `F` for distraction-free **Focus Mode**.
 - **Interactive Prop Inspector:** Real-time range sliders with cobalt progress fill (`--range-pct`), color pickers, switches, selects, curated presets per component, modified indicator dots, and `Reset (N)` change tracking.
-- **Bookmarks & Deep Linking:** Persistent `localStorage` component favorites across Gallery, Sidebar, Quick-Jump, and Stage plus URL hash state (`#gallery/<category>` and `#studio/<component-id>`).
+- **Bookmarks & Deep Linking:** Persistent `localStorage` component favorites across Gallery, Sidebar, Quick-Jump, and Stage plus URL hash state (`#gallery/<category>`, `#studio/<component-id>`, and `#templates/<template-id>`).
+- **Ready-Made Page Templates (`Templates 8`):** Dedicated full-page template studio with category filtering, `Live Page Preview` vs. syntax-highlighted `Template TSX` source inspection, `Full` / `Tablet` / `Mobile` width frames, `.tsx` download/copy, and clickable `Composed Primitives` chips linking back to any underlying component in Studio.
 
 ---
 
@@ -216,6 +220,29 @@ export function ShowcaseSection() {
 
 ---
 
+## Ready-Made Page Templates
+
+Switch to the **Templates** workspace in the top bar (or navigate directly to `#templates/<id>`) to inspect **8 production-structured full-page compositions** built strictly from Kinetika UI's 252 clean-room primitives. Each template runs interactively in live mode, supports `Full` / `Tablet` / `Mobile` responsive preview widths, exposes one-click TSX source export, and links every composed primitive directly into Studio.
+
+<p align="center">
+  <a href="./docs/screenshots/templates-ai-ide.png">
+    <img src="./docs/screenshots/templates-ai-ide.png" alt="Kinetika UI Templates Workspace — AI Agent IDE & Swarm Control" width="100%" />
+  </a>
+</p>
+
+| Template ID | Name | Domain | Primitives | Key Composed Primitives |
+| --- | --- | --- | ---: | --- |
+| `ai-agent-ide` | AI Agent IDE & Swarm Control | AI & Agents | 11 | `MagneticNavRail`, `AgentSwarmBoard`, `AgentPlanChecklist`, `AgentDiffPatchCard`, `ToolApprovalCard`, `TerminalAgentStream`, `ContextWindowMeter`, `TokenSpeedTelemetry`, `PromptComposer`, `McpServerInspector`, `AgentMemoryGraph` |
+| `ai-eval-ops` | AI EvalOps & Safety Hub | AI & Agents | 8 | `LlmArenaBattle`, `EvalBenchmarkMatrix`, `ModelRouterFlow`, `GuardrailShieldPanel`, `TokenCostEstimator`, `RagRetrievalInspector`, `EmbeddingClusterMap`, `FineTuneLossCurve` |
+| `saas-flagship-landing` | SaaS Flagship Developer Landing | SaaS Landing | 11 | `AuroraVeil`, `KineticDecodeText`, `MagneticButton`, `MetricTickerBand`, `HeroSplitShowcase`, `BentoFeatureGrid`, `ComparisonTable`, `PricingMatrix`, `TestimonialWall`, `ChangelogTimeline`, `FaqAccordion` |
+| `fintech-trading-desk` | Fintech Exchange & Billing Desk | Fintech | 8 | `CryptoTickerTape`, `OrderBookDepth`, `CurrencyConverter`, `SparklineTable`, `CheckoutCardForm`, `InvoiceLedgerCard`, `SubscriptionUsageMeter`, `CartDrawerMini` |
+| `devtools-observability` | Cloud DevTools & Observability | DevTools | 9 | `FileTreeExplorer`, `ApiRequestPlayground`, `LogStreamConsole`, `DiffViewer`, `JsonTreeInspector`, `CronScheduleBuilder`, `EnvVaultEditor`, `RegexTesterLab`, `ShortcutCheatSheet` |
+| `audio-production-daw` | Audio Production DAW Rack | Audio DAW | 9 | `StepSequencer`, `AudioMixerRack`, `SpectrumAnalyzer`, `AnalogVuConsole`, `SynthPadXY`, `PatchBayMatrix`, `OscilloscopeMonitor`, `EqualizerCurve`, `VideoTimelineScrubber` |
+| `mission-control-hud` | Mission Control & Telemetry HUD | Mission HUD | 8 | `SplitFlapBoard`, `OrbitalGlobeTracker`, `RadarSweepScope`, `FlightAttitudeHud`, `SatelliteLinkTelemetry`, `SeismographDrum`, `ThermalHeatmapMatrix`, `SystemTopologyMap` |
+| `collab-design-studio` | Collaborative Design Studio | Design Lab | 12 | `PresenceAvatarStack`, `ReactionPickerBar`, `NotificationCenter`, `LiveCursorPresence`, `CommentPinBoard`, `VersionHistoryRail`, `ActivityFeedStream`, `CubicBezierEditor`, `ColorHarmonyWheel`, `TypographyScaleLab`, `MeshGradientStudio`, `NodeGraphEditor` |
+
+---
+
 ## Architecture
 
 ### Rendering & Chunking Pipeline
@@ -224,9 +251,12 @@ export function ShowcaseSection() {
 
 ```mermaid
 flowchart LR
-  Studio["Studio Shell (TopBar, GalleryOverview, Sidebar, StageWorkspace, InspectorPanel)"] --> Catalog["src/registry/catalog.tsx (22 Categories / 252 Entries)"]
+  Studio["Studio Shell (TopBar, GalleryOverview, TemplatesWorkspace, StageWorkspace)"] --> Catalog["src/registry/catalog.tsx (22 Categories / 252 Entries)"]
+  Studio --> TplCatalog["src/registry/templatesCatalog.tsx (8 Ready-Made Templates)"]
   Catalog -->|"?raw source strings"| WaveCats["catalogWave2 .. catalogWave8*"]
+  TplCatalog -->|"?raw source strings"| TplFiles["src/components/templates/*.tsx"]
   Studio --> Barrel["src/components/kit/index.ts"]
+  TplFiles --> Barrel
   Barrel --> WebGLUtil["kit-webgl (shaderUtils.ts)"]
   Barrel --> CoreKit["kit-components (text, backgrounds, images, interface, tactile, cursors)"]
   Barrel --> AiKit["kit-ai (32 AI & Agent UI primitives)"]
@@ -242,14 +272,15 @@ flowchart LR
 kinetika-ui/
 ├── docs/
 │   ├── banner.svg                 # Vector hero banner
-│   └── screenshots/               # Verified Gallery & Studio screenshots
+│   └── screenshots/               # Verified Gallery, Studio & Templates screenshots
 ├── src/
 │   ├── components/
 │   │   ├── kit/                   # 252 components grouped across 22 folders + webgl/shaderUtils.ts
-│   │   └── studio/                # GalleryOverview, Sidebar, StageWorkspace, InspectorPanel, TopBar, CommandQuickJump
-│   ├── registry/                  # catalog.tsx + modular wave catalog definitions
-│   ├── types/studio.ts            # CategoryId, EngineKind, ControlDef, ComponentEntry contracts
-│   ├── App.tsx                    # State persistence, URL hash routing, keyboard shortcuts
+│   │   ├── templates/             # 8 ready-made full-page React templates
+│   │   └── studio/                # GalleryOverview, TemplatesWorkspace, Sidebar, StageWorkspace, InspectorPanel, TopBar, CommandQuickJump
+│   ├── registry/                  # catalog.tsx + wave catalogs + templatesCatalog.tsx
+│   ├── types/studio.ts            # CategoryId, EngineKind, ComponentEntry, TemplateCategory, TemplateEntry
+│   ├── App.tsx                    # State persistence, URL hash routing (#gallery, #studio, #templates), keyboard shortcuts
 │   └── index.css                  # Tailwind v4 tokens, studio surfaces, range slider fill track
 ├── vite.config.ts                 # Clean manualChunks isolation
 ├── package.json
@@ -273,9 +304,9 @@ kinetika-ui/
 | --- | --- | --- |
 | `Ctrl+K` / `Cmd+K` | Global | Open Quick-Jump Command Palette |
 | `/` | Global | Focus Catalog, Sidebar search, or Quick-Jump |
-| `F` | Studio | Toggle distraction-free Focus Mode (hide sidebars) |
+| `F` | Studio & Templates | Toggle distraction-free Focus Mode (hide sidebars) |
 | `R` | Studio | Replay active component animation (`replayKey++`) |
-| `[` / `]` | Studio | Step to previous / next component in catalog |
+| `[` / `]` | Studio & Templates | Step to previous / next component or page template |
 | `Esc` | Global | Close Quick-Jump palette or exit Focus Mode |
 
 ---

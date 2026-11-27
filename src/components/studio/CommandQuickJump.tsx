@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   CornerDownLeft,
   LayoutGrid,
+  LayoutTemplate,
   Maximize2,
   Minimize2,
   Search,
@@ -9,29 +10,33 @@ import {
   Star,
   X,
 } from 'lucide-react';
-import type { CategoryMeta, ComponentEntry } from '../../types/studio';
+import type { CategoryMeta, ComponentEntry, TemplateEntry } from '../../types/studio';
 import { CATEGORY_ICONS, ENGINE_META } from './categoryMeta';
 
 export interface CommandQuickJumpProps {
   isOpen: boolean;
   onClose: () => void;
   components: ComponentEntry[];
+  templates: TemplateEntry[];
   categories: CategoryMeta[];
   favoriteIds: Set<string>;
   onToggleFavorite: (id: string) => void;
   onSelectComponent: (id: string) => void;
+  onSelectTemplate: (id: string) => void;
   onOpenGallery: () => void;
+  onOpenTemplates: () => void;
   onSelectRandom: () => void;
   isZenMode: boolean;
   onToggleZen: () => void;
 }
 
 interface PaletteItem {
-  kind: 'action' | 'component';
+  kind: 'action' | 'template' | 'component';
   id: string;
   label: string;
   subtitle: string;
   entry?: ComponentEntry;
+  template?: TemplateEntry;
   score: number;
 }
 
@@ -52,7 +57,6 @@ function scoreMatch(query: string, entry: ComponentEntry, catLabel: string): num
   if (entry.tags.some((t) => t.toLowerCase().includes(query))) return 40;
   if (entry.summary.toLowerCase().includes(query)) return 25;
 
-  // Ordered subsequence fuzzy match against component name
   let qi = 0;
   for (let i = 0; i < name.length && qi < query.length; i += 1) {
     if (name[i] === query[qi]) qi += 1;
@@ -60,15 +64,31 @@ function scoreMatch(query: string, entry: ComponentEntry, catLabel: string): num
   return qi === query.length ? 15 : 0;
 }
 
+function scoreTemplateMatch(query: string, tpl: TemplateEntry): number {
+  if (!query) return 60;
+  const name = tpl.name.toLowerCase();
+  const id = tpl.id.toLowerCase();
+  const badge = tpl.badge.toLowerCase();
+  if (name === query) return 125;
+  if (name.startsWith(query) || id.startsWith(query)) return 105;
+  if (name.includes(query) || badge.includes(query) || tpl.tagline.toLowerCase().includes(query)) return 80;
+  if (tpl.usedComponents.some((u) => u.toLowerCase().includes(query))) return 55;
+  if ('template'.includes(query)) return 45;
+  return 0;
+}
+
 export const CommandQuickJump: React.FC<CommandQuickJumpProps> = ({
   isOpen,
   onClose,
   components,
+  templates,
   categories,
   favoriteIds,
   onToggleFavorite,
   onSelectComponent,
+  onSelectTemplate,
   onOpenGallery,
+  onOpenTemplates,
   onSelectRandom,
   isZenMode,
   onToggleZen,
@@ -102,6 +122,13 @@ export const CommandQuickJump: React.FC<CommandQuickJumpProps> = ({
     const actions: PaletteItem[] = [
       {
         kind: 'action',
+        id: 'action:templates',
+        label: `Open Ready-Made Page Templates (${templates.length})`,
+        subtitle: 'Full multi-component AI IDE, SaaS landing, Fintech desk, DAW & HUD pages',
+        score: !q ? 115 : 'open ready made page templates'.includes(q) ? 90 : 0,
+      },
+      {
+        kind: 'action',
         id: 'action:gallery',
         label: 'Open Catalog Gallery',
         subtitle: `Browse all ${components.length} components across ${categories.length} categories`,
@@ -127,6 +154,22 @@ export const CommandQuickJump: React.FC<CommandQuickJumpProps> = ({
       if (act.score > 0) results.push(act);
     }
 
+    const scoredTemplates: PaletteItem[] = [];
+    for (const tpl of templates) {
+      const score = scoreTemplateMatch(q, tpl);
+      if (score > 0 && (q || scoredTemplates.length < 3)) {
+        scoredTemplates.push({
+          kind: 'template',
+          id: `tpl:${tpl.id}`,
+          label: tpl.name,
+          subtitle: `${tpl.badge} · ${tpl.usedComponents.length} components`,
+          template: tpl,
+          score,
+        });
+      }
+    }
+    scoredTemplates.sort((a, b) => b.score - a.score || a.label.localeCompare(b.label));
+
     const scoredComponents: PaletteItem[] = [];
     for (const entry of components) {
       const catLabel = catLabelMap[entry.category] ?? entry.category;
@@ -145,8 +188,8 @@ export const CommandQuickJump: React.FC<CommandQuickJumpProps> = ({
     }
 
     scoredComponents.sort((a, b) => b.score - a.score || a.label.localeCompare(b.label));
-    return [...results, ...scoredComponents.slice(0, 32)];
-  }, [categories.length, catLabelMap, components, favoriteIds, isZenMode, query]);
+    return [...results, ...scoredTemplates.slice(0, 8), ...scoredComponents.slice(0, 28)];
+  }, [categories.length, catLabelMap, components, favoriteIds, isZenMode, query, templates]);
 
   const clampedActiveIndex = items.length > 0 ? Math.min(activeIndex, items.length - 1) : 0;
 
@@ -157,9 +200,15 @@ export const CommandQuickJump: React.FC<CommandQuickJumpProps> = ({
 
   const executeItem = (item: PaletteItem) => {
     if (item.kind === 'action') {
-      if (item.id === 'action:gallery') onOpenGallery();
+      if (item.id === 'action:templates') onOpenTemplates();
+      else if (item.id === 'action:gallery') onOpenGallery();
       else if (item.id === 'action:random') onSelectRandom();
       else if (item.id === 'action:zen') onToggleZen();
+      onClose();
+      return;
+    }
+    if (item.kind === 'template' && item.template) {
+      onSelectTemplate(item.template.id);
       onClose();
       return;
     }
@@ -212,7 +261,7 @@ export const CommandQuickJump: React.FC<CommandQuickJumpProps> = ({
                 executeItem(items[clampedActiveIndex]);
               }
             }}
-            placeholder={`Search ${components.length} components, engines, tags, or commands...`}
+            placeholder={`Search ${components.length} components, ${templates.length} page templates, or commands...`}
             aria-label="Quick jump search"
             className="h-full w-full bg-transparent text-[13px] text-[#ECEEF2] placeholder-[#636875] outline-none"
           />
@@ -239,7 +288,7 @@ export const CommandQuickJump: React.FC<CommandQuickJumpProps> = ({
         <div className="flex-1 overflow-y-auto p-2 space-y-1">
           {items.length === 0 ? (
             <div className="px-4 py-10 text-center text-[12.5px] text-[#636875]">
-              No matching components or studio commands for &ldquo;{query}&rdquo;.
+              No matching components, templates, or commands for &ldquo;{query}&rdquo;.
             </div>
           ) : (
             items.map((item, idx) => {
@@ -267,7 +316,9 @@ export const CommandQuickJump: React.FC<CommandQuickJumpProps> = ({
                 >
                   <div className="flex min-w-0 items-center gap-3">
                     <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-[#2A2F40] bg-[#161922] text-[#9499A6]">
-                      {item.id === 'action:gallery' ? (
+                      {item.id === 'action:templates' || item.kind === 'template' ? (
+                        <LayoutTemplate className="h-3.5 w-3.5 text-[#60A5FA]" strokeWidth={1.5} />
+                      ) : item.id === 'action:gallery' ? (
                         <LayoutGrid className="h-3.5 w-3.5 text-[#60A5FA]" strokeWidth={1.5} />
                       ) : item.id === 'action:random' ? (
                         <Shuffle className="h-3.5 w-3.5 text-[#60A5FA]" strokeWidth={1.5} />
@@ -287,6 +338,11 @@ export const CommandQuickJump: React.FC<CommandQuickJumpProps> = ({
                         <span className="truncate text-[13px] font-medium text-[#ECEEF2]">
                           {item.label}
                         </span>
+                        {item.kind === 'template' && (
+                          <span className="rounded border border-[#3B82F6]/40 bg-[#3B82F6]/15 px-1 py-[1px] font-mono text-[9px] text-[#60A5FA]">
+                            TEMPLATE
+                          </span>
+                        )}
                         {entry?.isNew && (
                           <span className="rounded border border-[#3B82F6]/30 bg-[#3B82F6]/12 px-1 py-[1px] font-mono text-[9px] text-[#60A5FA]">
                             NEW

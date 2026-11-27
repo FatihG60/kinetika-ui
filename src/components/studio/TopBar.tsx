@@ -4,6 +4,7 @@ import {
   Check,
   Copy,
   LayoutGrid,
+  LayoutTemplate,
   Maximize2,
   Minimize2,
   Monitor,
@@ -15,12 +16,13 @@ import {
 } from 'lucide-react';
 import type { CategoryId, ViewportMode } from '../../types/studio';
 
-export type StudioViewMode = 'gallery' | 'studio';
+export type StudioViewMode = 'gallery' | 'studio' | 'templates';
 
 export interface TopBarProps {
   categoryId: CategoryId;
   categoryLabel: string;
   componentName: string;
+  templateName?: string;
   viewport: ViewportMode;
   onViewportChange: (mode: ViewportMode) => void;
   copied: boolean;
@@ -28,6 +30,7 @@ export interface TopBarProps {
   viewMode: StudioViewMode;
   onViewModeChange: (mode: StudioViewMode) => void;
   totalCount: number;
+  templateCount?: number;
   onOpenCommand: () => void;
   onSelectRandom: () => void;
   onBrowseCategory: (catId: CategoryId) => void;
@@ -39,6 +42,7 @@ export const TopBar: React.FC<TopBarProps> = ({
   categoryId,
   categoryLabel,
   componentName,
+  templateName = '',
   viewport,
   onViewportChange,
   copied,
@@ -46,6 +50,7 @@ export const TopBar: React.FC<TopBarProps> = ({
   viewMode,
   onViewModeChange,
   totalCount,
+  templateCount = 8,
   onOpenCommand,
   onSelectRandom,
   onBrowseCategory,
@@ -64,6 +69,8 @@ export const TopBar: React.FC<TopBarProps> = ({
   ];
 
   const isGallery = viewMode === 'gallery';
+  const isStudio = viewMode === 'studio';
+  const isTemplates = viewMode === 'templates';
 
   return (
     <header className="flex h-12 shrink-0 items-center justify-between gap-3 border-b border-[#1E2230] bg-[#0F1117] px-4 select-none">
@@ -95,6 +102,18 @@ export const TopBar: React.FC<TopBarProps> = ({
         {isGallery ? (
           <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-[12px] truncate">
             <span className="font-medium text-[#ECEEF2] truncate">Catalog</span>
+          </nav>
+        ) : isTemplates ? (
+          <nav aria-label="Breadcrumb" className="flex min-w-0 items-center gap-1.5 text-[12px]">
+            <span className="shrink-0 text-[#9499A6]">Templates</span>
+            {templateName && (
+              <>
+                <span className="text-[#636875]" aria-hidden="true">
+                  /
+                </span>
+                <span className="truncate font-medium text-[#ECEEF2]">{templateName}</span>
+              </>
+            )}
           </nav>
         ) : (
           <nav aria-label="Breadcrumb" className="flex min-w-0 items-center gap-1.5 text-[12px]">
@@ -135,17 +154,31 @@ export const TopBar: React.FC<TopBarProps> = ({
           <button
             type="button"
             onClick={() => onViewModeChange('studio')}
-            aria-pressed={!isGallery}
+            aria-pressed={isStudio}
             className={`flex items-center gap-1.5 rounded px-2 py-1 text-[11px] font-medium transition-colors cursor-pointer ${
-              !isGallery ? 'bg-[#192338] text-[#ECEEF2]' : 'text-[#9499A6] hover:text-[#ECEEF2]'
+              isStudio ? 'bg-[#192338] text-[#ECEEF2]' : 'text-[#9499A6] hover:text-[#ECEEF2]'
             }`}
           >
             <SlidersHorizontal className="h-3.5 w-3.5" strokeWidth={1.5} />
             <span>Studio</span>
           </button>
+          <button
+            type="button"
+            onClick={() => onViewModeChange('templates')}
+            aria-pressed={isTemplates}
+            className={`flex items-center gap-1.5 rounded px-2 py-1 text-[11px] font-medium transition-colors cursor-pointer ${
+              isTemplates ? 'bg-[#192338] text-[#ECEEF2]' : 'text-[#9499A6] hover:text-[#ECEEF2]'
+            }`}
+          >
+            <LayoutTemplate className="h-3.5 w-3.5" strokeWidth={1.5} />
+            <span>Templates</span>
+            <span className="rounded bg-[#161922] px-1 py-[0.5px] font-mono text-[9.5px] tabular-nums text-[#60A5FA]">
+              {templateCount}
+            </span>
+          </button>
         </div>
 
-        {!isGallery && (
+        {isStudio && (
           <div
             role="group"
             aria-label="Preview viewport width"
